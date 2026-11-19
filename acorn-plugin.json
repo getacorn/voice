@@ -1,0 +1,55 @@
+{
+  "$schema": "https://getacorn.dev/schemas/acorn-plugin.schema.json",
+  "id": "voice",
+  "name": "Voice input",
+  "version": "0.1.0",
+  "baseline": "acorn-1",
+  "apiVersion": "5",
+  "node": "./node.js",
+  "client": "./client.js",
+  "emits": [{ "verb": "status", "description": "The speech model or engine changed, or a download moved on." }],
+  "permissions": {
+    "api": [],
+    "events": ["plugin:voice:status"],
+    "node": {
+      "core": [],
+      "capabilities": [],
+      "secrets": false,
+      "exec": true,
+      "dataFolder": true,
+      "net": ["registry.npmjs.org", "huggingface.co", "*.aws.cdn.hf.co", "cas-bridge.xethub.hf.co"]
+    }
+  },
+  "contributions": {
+    "frames": [
+      {
+        "target": "settings",
+        "id": "voice-input",
+        "label": "Voice input",
+        "category": "machines",
+        "settingsScope": "node",
+        "glyph": "mic",
+        "keywords": ["dictation", "speech", "microphone", "transcribe", "parakeet"],
+        "sections": [
+          { "id": "model", "label": "Speech model" },
+          { "id": "dictionary", "label": "Dictionary" }
+        ],
+        "layout": "single",
+        "regions": { "body": { "kind": "remote", "entry": "settings" } }
+      }
+    ],
+    "speechEngines": [
+      {
+        "id": "local",
+        "label": "On-device speech",
+        "transcribe": "/v1/p/voice/transcribe",
+        "status": "/v1/p/voice/status",
+        "settings": "voice-input"
+      }
+    ],
+    "auditActions": [
+      { "id": "download", "label": "Downloaded a speech model" },
+      { "id": "delete", "label": "Deleted a speech model" }
+    ]
+  }
+}
