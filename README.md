@@ -2,8 +2,8 @@
 
 An acorn plugin that turns dictation in the agent composer into text on the Node, with no cloud
 service. It's the speech engine half of acorn's voice input. Acorn's composer owns the mic, the
-button, the shortcut, and the insert, and posts each recording to this plugin. See
-`docs/agent-tools/speech-engines.md` and `docs/managed-agents/composer.md` in the acorn repository.
+button, the shortcut, and the insert, and posts each recording to this plugin. For more information,
+see [speech engines](https://github.com/getacorn/acorn/blob/main/docs/agent-tools/speech-engines.md) and [the composer](https://github.com/getacorn/acorn/blob/main/docs/managed-agents/composer.md).
 
 Plugin ID `voice`, plugin API major 5. It needs an acorn with `permissions.node.dataFolder` and
 `contributions.speechEngines`.
@@ -50,18 +50,23 @@ Measured on an M2 Pro on November 19, 2026, with the model loaded, 4 threads, on
 `say`: about 160 ms for a 6 s clip and 356 ms for a 12 s clip. The model loads in under a second
 once the files are in the disk cache, and in about 3 seconds cold.
 
-## Develop
+## Build and install
 
 ```sh
 pnpm install
 pnpm check          # tsc, vitest, and the build
 ```
 
+The build writes `dist/`. In acorn, open **Settings > Plugins > Installed**, choose **Install…**, and
+pick the `dist` folder. While you work on it, turn on development mode on its **Permissions** tab.
+
+`acorn-plugin-sdk` and `acorn-plugin-types` aren't on npm, so `packs/` holds packed copies of
+both, at SDK 1.3.0. To move to a newer SDK, pack both from an Acorn checkout with
+`pnpm --filter acorn-plugin-sdk pack` and `pnpm --filter acorn-plugin-types pack`, replace the files in
+`packs/`, and update the file names in `package.json` and `pnpm-workspace.yaml`. Then run `pnpm install`.
+
 `src/node/engine.test.ts` runs the real helper, addon, and model when they're in
 `~/.cache/acorn-voice-spike`, and skips otherwise.
-
-To try it in `pnpm dev:agent`, build, then install `dist` by path and turn on development mode, the
-way the disk cleanup plugin is installed.
 
 ## Not done yet
 
